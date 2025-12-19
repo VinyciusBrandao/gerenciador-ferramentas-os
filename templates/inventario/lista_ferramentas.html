@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Ferramentas{% endblock %}
+
+{% block content %}
+<h3>Ferramentas / Equipamentos</h3>
+
+<div class="card shadow">
+  <div class="card-body p-0">
+    <table class="table table-hover mb-0 align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Nome</th>
+          <th>Patrimônio</th>
+          <th>Tipo</th>
+          <th>Status</th>
+          <th class="text-end">Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in ferramentas %}
+        <tr>
+          <td>{{ f.nome }}</td>
+          <td>{{ f.codigo_patrimonio }}</td>
+          <td>{{ f.get_tipo_display }}</td>
+          <td>
+            {% if f.em_uso %}
+            <span class="badge bg-warning text-dark">Em uso</span>
+            {% elif f.status == 'manutencao' %}
+            <span class="badge bg-secondary">Manutenção</span>
+            {% elif f.status == 'baixa' %}
+            <span class="badge bg-danger">Baixa</span>
+            {% else %}
+            <span class="badge bg-success">Disponível</span>
+            {% endif %}
+          </td>
+          <td class="text-end">
+            {% if not f.em_uso and f.status == 'disponivel' %}
+            <a href="/movimentacoes/checkout/?ferramenta={{ f.id }}" class="btn btn-sm btn-success">
+              Check-out
+            </a>
+            {% else %}
+            <button class="btn btn-sm btn-outline-secondary" disabled>
+              Indisponível
+            </button>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" class="text-center">
+            Nenhuma ferramenta cadastrada
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

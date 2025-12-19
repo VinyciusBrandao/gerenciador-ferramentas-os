@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% block title %}Movimentações{% endblock %}
+
+{% block content %}
+<h3>Todas as Movimentações</h3>
+
+<div class="card shadow">
+  <div class="card-body p-0">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>Ferramenta</th>
+          <th>Colaborador</th>
+          <th>OS</th>
+          <th>Saída</th>
+          <th>Devolução Prevista</th>
+          <th>Devolução Real</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mov in movimentacoes %}
+        <tr>
+          <td>{{ mov.ferramenta }}</td>
+          <td>{{ mov.colaborador }}</td>
+          <td>{{ mov.ordem_servico.numero }}</td>
+          <td>{{ mov.data_saida|date:"d/m/Y H:i" }}</td>
+          <td>{{ mov.data_devolucao_prevista|date:"d/m/Y"|default:"-" }}</td>
+          <td>{{ mov.data_devolucao_real|date:"d/m/Y H:i"|default:"-" }}</td>
+          <td>
+            {% if mov.data_devolucao_real %}
+              <span class="badge bg-success">Devolvida</span>
+            {% else %}
+              <span class="badge bg-warning">Em Uso</span>
+            {% endif %}
+          </td>
+          <td>
+            {% if not mov.data_devolucao_real %}
+              <a href="{% url 'checkin' mov.id %}" class="btn btn-success btn-sm">
+                Devolver
+              </a>
+            {% else %}
+              <span class="text-muted">-</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="8" class="text-center">
+            Nenhuma movimentação registrada
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+

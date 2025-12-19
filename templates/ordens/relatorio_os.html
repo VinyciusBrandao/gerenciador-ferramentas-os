@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Relatório OS{% endblock %}
+
+{% block content %}
+<h3>Relatório da OS {{ os.numero }}</h3>
+
+<p>
+  <strong>Cliente:</strong> {{ os.cliente }} <br>
+  <strong>Local:</strong> {{ os.local }} <br>
+  <strong>Status:</strong> {{ os.get_status_display }}
+</p>
+
+<div class="card shadow">
+  <div class="card-body p-0">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>Ferramenta</th>
+          <th>Tipo</th>
+          <th>Colaborador</th>
+          <th>Início</th>
+          <th>Fim</th>
+          <th>Dias</th>
+          <th>Custo Diário</th>
+          <th>Custo Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in itens %}
+        <tr class="{% if item.em_uso %}table-warning{% endif %}">
+          <td>{{ item.ferramenta }}</td>
+          <td>{{ item.tipo|title }}</td>
+          <td>{{ item.colaborador }}</td>
+          <td>{{ item.inicio|date:"d/m/Y H:i" }}</td>
+          <td>
+            {% if item.fim %}
+            {{ item.fim|date:"d/m/Y H:i" }}
+            {% else %}
+            <span class="badge bg-warning">Em uso</span>
+            {% endif %}
+          </td>
+          <td>{{ item.dias }}</td>
+          <td>R$ {{ item.custo_diario }}</td>
+          <td><strong>R$ {{ item.custo_total }}</strong></td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="8" class="text-center">
+            Nenhuma movimentação nesta OS
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<h4 class="mt-4 text-end">
+  Custo Total da OS: <strong>R$ {{ total_custo }}</strong>
+</h4>
+{% endblock %}

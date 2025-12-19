@@ -1,0 +1,92 @@
+{% extends 'base.html' %}
+
+{% block title %}Check-out{% endblock %}
+
+{% block content %}
+<h3>Check-out de Ferramenta</h3>
+
+<button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#checkoutModal">
+  Nova Saída
+</button>
+
+<div class="modal fade" id="checkoutModal" tabindex="-1">
+  <div class="modal-dialog modal-lg">
+    <form method="post" enctype="multipart/form-data" class="modal-content">
+      {% csrf_token %}
+      <div class="modal-header">
+        <h5 class="modal-title">Registrar Saída</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="mb-2">
+          <label>Ordem de Serviço</label>
+          <select name="ordem_servico" class="form-select" required>
+            {% for os in ordens %}
+            <option value="{{ os.id }}">{{ os }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-2">
+          <label>Ferramenta</label>
+          <select name="ferramenta" class="form-select" required>
+            {% for f in ferramentas %}
+            <option value="{{ f.id }}">{{ f }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-2">
+          <label>Colaborador</label>
+          <select name="colaborador" class="form-select" required>
+            {% for c in colaboradores %}
+            <option value="{{ c.id }}">{{ c }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-2">
+          <label>Devolução Prevista</label>
+          <input type="date" name="data_devolucao_prevista" class="form-control" required>
+        </div>
+
+        <div class="mb-2">
+          <label>Assinatura</label>
+          <canvas id="signature-pad" class="border w-100" height="150"></canvas>
+          <input type="hidden" name="assinatura_saida" id="assinatura_saida">
+          <button type="button" class="btn btn-sm btn-secondary mt-1" onclick="clearSignature()">Limpar</button>
+        </div>
+
+        <div class="mb-2">
+          <label>Foto da Ferramenta</label>
+          <input type="file" name="foto_entrega" class="form-control">
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-success">Confirmar Saída</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+<script>
+  const canvas = document.getElementById('signature-pad');
+  const signaturePad = new SignaturePad(canvas);
+
+  function clearSignature() {
+    signaturePad.clear();
+  }
+
+  document.querySelector('form').addEventListener('submit', function () {
+    if (!signaturePad.isEmpty()) {
+      document.getElementById('assinatura_saida').value =
+        signaturePad.toDataURL();
+    }
+  });
+</script>
+{% endblock %}

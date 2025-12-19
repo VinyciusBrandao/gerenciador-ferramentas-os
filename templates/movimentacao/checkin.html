@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}Check-in{% endblock %}
+
+{% block content %}
+<h3>Devolução de Ferramenta</h3>
+
+<div class="card shadow">
+  <div class="card-body">
+    <p><strong>Ferramenta:</strong> {{ movimentacao.ferramenta }}</p>
+    <p><strong>Colaborador:</strong> {{ movimentacao.colaborador }}</p>
+    <p><strong>OS:</strong> {{ movimentacao.ordem_servico }}</p>
+    <p><strong>Data de Saída:</strong> {{ movimentacao.data_saida|date:"d/m/Y H:i" }}</p>
+
+    <form method="post" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label>Foto da Devolução</label>
+        <input type="file" name="foto_devolucao" class="form-control">
+      </div>
+
+      <div class="mb-3">
+        <label>Observações</label>
+        <textarea name="observacoes_devolucao" class="form-control" rows="3"></textarea>
+      </div>
+
+      <button class="btn btn-success">Confirmar Devolução</button>
+      <a href="/movimentacoes/abertas/" class="btn btn-secondary">Cancelar</a>
+    </form>
+  </div>
+</div>
+{% endblock %}

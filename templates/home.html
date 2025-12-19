@@ -1,0 +1,68 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<h3 class="mb-4">Dashboard</h3>
+
+<div class="row mb-4">
+  <div class="col-md-4">
+    <div class="card text-bg-primary shadow">
+      <div class="card-body">
+        <h6>Total de Ferramentas</h6>
+        <h2>{{ total_ferramentas }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-bg-warning shadow">
+      <div class="card-body">
+        <h6>Ferramentas em Uso</h6>
+        <h2>{{ ferramentas_em_uso }}</h2>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="card text-bg-danger shadow">
+      <div class="card-body">
+        <h6>Em Atraso</h6>
+        <h2>{{ ferramentas_em_atraso }}</h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card shadow">
+  <div class="card-header">
+    Últimas Movimentações
+  </div>
+  <div class="card-body p-0">
+    <table class="table table-striped mb-0">
+      <thead>
+        <tr>
+          <th>Ferramenta</th>
+          <th>Colaborador</th>
+          <th>Saída</th>
+          <th>Prev. Devolução</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for mov in ultimas_movimentacoes %}
+        <tr>
+          <td>{{ mov.ferramenta }}</td>
+          <td>{{ mov.colaborador }}</td>
+          <td>{{ mov.data_saida|date:"d/m/Y H:i" }}</td>
+          <td>{{ mov.data_devolucao_prevista|date:"d/m/Y" }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" class="text-center">Nenhuma movimentação registrada</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
